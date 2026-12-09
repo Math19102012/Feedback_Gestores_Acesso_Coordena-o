@@ -80,6 +80,24 @@ competencias = [
     "Orientação para resultados", "Aprendizagem pessoal"
 ]
 
+# Verificar colunas obrigatórias
+colunas_esperadas = [
+    'Curso (Matricula Atual) (Matricula)',
+    'Modelo'
+] + competencias
+
+colunas_existentes = df_validos.columns.tolist()
+
+colunas_faltando = [
+    coluna for coluna in colunas_esperadas
+    if coluna not in colunas_existentes
+]
+
+if colunas_faltando:
+    st.error("As seguintes colunas não foram encontradas na planilha:")
+    st.write(colunas_faltando)
+    st.stop()
+
 # Long format
 df_validos['Curso (Matricula Atual) (Matricula)'] = df_validos['Curso (Matricula Atual) (Matricula)'].astype(str)
 df_long = pd.melt(
